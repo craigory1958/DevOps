@@ -23,7 +23,7 @@
 		echo "    purging $gitProject_ @$gitProjectBase ..."
 		
 		find "$gitProjectBase/__git/$gitProject_/"*  -not -path */.git/*  -delete  2>/dev/null
-		find "$gitProjectBase/__git/$gitProject_/".*  -not -path */.git/*  -delete  2>/dev/null
+		find "$gitProjectBase/__git/$gitProject_/".*  -not -path */.git/*  -delete  2>/dev/null   # delete hidden files & folders.
 	fi
 
 
