@@ -50,7 +50,7 @@
             "__pio")
                 rsync -a  --exclude *".ignore."*  --exclude "/.pio"  --exclude "/.vscode"  "${projectPath}/${folder}/"  "${repoPath}/_arduino_pio/"  2>/dev/null;;
 
-            "grammars")
+            "__grammars")
                 rsync -a  --exclude *".ignore."*  "${projectPath}/${folder}/"  "${repoPath}/_grammars_antlr/"  2>/dev/null;;
 
             *)
@@ -64,7 +64,6 @@
         local dir="$1"
         local repoPath="$2"
         local projectPath="$3"
-
 
 
         local folder=${dir##*/}
@@ -86,12 +85,12 @@
                 rsync -a  --exclude *".ignore."*  "${repoPath}/${folder}/"  "${projectPath}/__pio/"  2>/dev/null;;
 
             "_grammars_antlr")
-                rsync -a  --exclude *".ignore."*  "${repoPath}/${folder}/"  "${projectPath}/grammars/"  2>/dev/null;;
+                rsync -a  --exclude *".ignore."*  "${repoPath}/${folder}/"  "${projectPath}/__grammars/"  2>/dev/null;;
 
             *)
                 rsync -a  --exclude *".ignore."*  "${repoPath}/${folder}/"  "${repoPath}/${projectPath}/"  2>/dev/null;;
         esac
-     }
+    }
 
 
     if [[ "${gitCmd_^^}" == "MERGE" ]]; then
@@ -174,7 +173,7 @@
             for dir in "${gitRepoPath}/"*; do
                 folder=${dir##*/}
                 if [[ -d "${dir}" ]]; then
-                     if  containsValue "${folder}" "${repoFolders[@]}" ; then  stageFolder "${dir}" "${gitRepoPath}" "${gitProjectPath}";  fi
+                    if  containsValue "${folder}" "${repoFolders[@]}" ; then  stageFolder "${dir}" "${gitRepoPath}" "${gitProjectPath}";  fi
                fi
             done
          done
